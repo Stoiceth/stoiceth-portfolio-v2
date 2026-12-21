@@ -2,6 +2,7 @@ import {
   SiReact,
   SiJavascript,
   SiPython,
+  SiCplusplus,
   SiSharp,
   SiDotnet,
   SiTailwindcss,
@@ -13,11 +14,11 @@ import {
 
 export const SOFTWARE_STATS = [
   ["BSCpE", "Computer Engineering"],
-  ["4", "Projects Built"],
+  ["5", "Projects Built"],
   ["Python", "Games & Scripts"],
   ["React", "Web Applications"],
   ["C#", "Desktop Apps"],
-  ["SQLite", "Persistent Data"],
+  ["C++", "Logic & Algorithms"],
 ];
 
 export const SOFTWARE_SERVICES = [
@@ -44,9 +45,10 @@ export const SOFTWARE_SERVICES = [
   {
     number: "03",
     title: "Tools & Automation",
-    desc: "Practical desktop apps, scripts, data structures, and database-backed utilities that solve real problems cleanly.",
+    desc: "Practical desktop apps, console programs, scripts, data structures, and database-backed utilities that solve real problems cleanly.",
     points: [
       "C# & Windows Forms desktop apps",
+      "C++ console applications",
       "Data structures from scratch",
       "SQLite data modeling",
       "Scripts & workflow utilities",
@@ -58,6 +60,7 @@ export const SOFTWARE_STACK = [
   { name: "React", icon: SiReact, color: "#61DAFB" },
   { name: "JavaScript", icon: SiJavascript, color: "#F7DF1E" },
   { name: "Python", icon: SiPython, color: "#4B8BBE" },
+  { name: "C++", icon: SiCplusplus, color: "#659AD2" },
   { name: "C#", icon: SiSharp, color: "#A179DC" },
   { name: ".NET", icon: SiDotnet, color: "#8B93FF" },
   { name: "Tailwind CSS", icon: SiTailwindcss, color: "#38BDF8" },
@@ -153,8 +156,36 @@ export const SOFTWARE_PROJECTS = [
     link: null,
   },
   {
-    id: "portfolio-v2",
+    id: "concrete-estimator",
     number: "04",
+    title: "Concrete Estimator",
+    label: "C++ Console App",
+    cardDesc:
+      "A C++ console program for CPE 102C that estimates concrete volume and total cost for slabs and cylindrical columns, then prints a formatted report.",
+    image: "/software/concrete-estimator.jpg",
+    tags: ["C++", "Console", "CPE 102C"],
+    stack: ["C++", "iostream", "iomanip", "cmath", "Procedural Programming", "Arrays"],
+    overview:
+      "Concrete Estimator is a C++ console application built for CPE 102C – Programming Logic and Design. For a named construction project, the user sets the concrete cost per cubic meter and enters up to 100 structures — rectangular slabs or cylindrical columns. The program computes each volume, stores it in an array, sums the material, and prints an itemized final report with total volume and total cost in pesos.",
+    features: [
+      "Accepts a custom project name (defaults to “Untitled Project”) and concrete cost per cubic meter in pesos",
+      "Calculates rectangular slabs as Length × Width × Height and cylindrical columns as πr²h",
+      "Stores each structure's volume in a fixed-size array, capped at 100 entries per run",
+      "Handles invalid structure types by setting that volume to 0 m³ with a notice instead of crashing",
+      "Prints an itemized final report with each structure's volume, total volume, and total cost — formatted to two decimals with setw alignment",
+    ],
+    highlights: [
+      ["100", "Structures per run"],
+      ["2", "Shape types"],
+      ["2", "Decimal places"],
+      ["0", "External libraries"],
+    ],
+    note: "CPE 102C — Programming Logic & Design · Course project",
+    link: null,
+  },
+  {
+    id: "portfolio-v2",
+    number: "05",
     title: "Stoiceth Portfolio V2",
     label: "Dual-path Portfolio",
     cardDesc:

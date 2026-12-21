@@ -13,7 +13,7 @@ const PATHS = [
     titleBottom: "Dev",
     description:
       "Web apps, games, and tools built with clean code and thoughtful systems.",
-    tags: ["React", "Python", "C#", "Supabase"],
+    tags: ["React", "Python", "C#", "C++", "Supabase"],
     cta: "Enter software portfolio",
     href: "/software",
     rgb: "96 165 250",

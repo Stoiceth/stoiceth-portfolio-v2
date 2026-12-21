@@ -125,7 +125,7 @@ export default function SoftwareServices() {
           </div>
 
           <div className="relative overflow-hidden">
-            <div className="flex w-max animate-[toolMarquee_50s_linear_infinite] gap-4">
+            <div className="flex w-max animate-[toolMarquee_56s_linear_infinite] gap-4">
               {marqueeStack.map((tool, index) => {
                 const Icon = tool.icon;
 

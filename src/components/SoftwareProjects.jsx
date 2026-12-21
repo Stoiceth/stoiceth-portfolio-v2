@@ -76,13 +76,13 @@ export default function SoftwareProjects() {
 
           <p className="max-w-xl text-sm font-medium leading-relaxed text-gray-400 sm:text-base md:text-lg lg:justify-self-end">
             Things I&apos;ve designed, coded, and shipped — from a productivity
-            PWA and a café ordering app to a rage-platformer powered by
-            hand-written data structures.
+            PWA and a café ordering app to a C++ concrete estimator and a
+            rage-platformer powered by hand-written data structures.
           </p>
         </motion.div>
 
         {/* Project cards */}
-        <div className="grid grid-cols-1 gap-7 md:grid-cols-2 xl:grid-cols-4">
+        <div className="flex flex-wrap justify-center gap-7">
           {SOFTWARE_PROJECTS.map((project, index) => (
             <motion.button
               key={project.id}
@@ -93,7 +93,7 @@ export default function SoftwareProjects() {
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.8, delay: index * 0.08, ease: EASE_OUT_EXPO }}
               aria-label={`Open ${project.title} case study`}
-              className="group relative flex h-full flex-col overflow-hidden rounded-[2rem] border border-white/[0.07] bg-neutral-950/50 text-left backdrop-blur-md transition-all duration-500 ease-[cubic-bezier(.19,1,.22,1)] hover:-translate-y-2 hover:border-accent/40 hover:shadow-[0_25px_70px] hover:shadow-accent/15"
+              className="group relative flex w-full flex-col overflow-hidden rounded-[2rem] border border-white/[0.07] bg-neutral-950/50 text-left backdrop-blur-md transition-all duration-500 ease-[cubic-bezier(.19,1,.22,1)] hover:-translate-y-2 hover:border-accent/40 hover:shadow-[0_25px_70px] hover:shadow-accent/15 md:w-[calc(50%-0.875rem)] xl:w-[calc(33.333%-1.167rem)]"
             >
               <div className="relative aspect-[3/2] w-full overflow-hidden">
                 <img

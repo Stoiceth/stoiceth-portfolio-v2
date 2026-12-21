@@ -47,6 +47,8 @@ const CODE_LINES = [
     [", ", "punc"],
     ['"Python"', "str"],
     [", ", "punc"],
+    ['"C++"', "str"],
+    [", ", "punc"],
     ['"C#"', "str"],
     [", ", "punc"],
     ['"Supabase"', "str"],
