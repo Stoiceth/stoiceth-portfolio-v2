@@ -1,3 +1,4 @@
+import { FaJava } from "react-icons/fa";
 import {
   SiReact,
   SiJavascript,
@@ -15,10 +16,12 @@ import {
 export const SOFTWARE_STATS = [
   ["BSCpE", "Computer Engineering"],
   ["5", "Projects Built"],
-  ["Python", "Games & Scripts"],
+  ["C#", "OOP & WinForms"],
+  ["C++", "OOP & Console Apps"],
+  ["Java", "Data Structures"],
+  ["Python", "Data Structures & Games"],
   ["React", "Web Applications"],
-  ["C#", "Desktop Apps"],
-  ["C++", "Logic & Algorithms"],
+  ["SQLite", "Persistent Data"],
 ];
 
 export const SOFTWARE_SERVICES = [
@@ -49,9 +52,9 @@ export const SOFTWARE_SERVICES = [
     points: [
       "C# & Windows Forms desktop apps",
       "C++ console applications",
+      "OOP in C# & C++ · DSA in Java & Python",
       "Data structures from scratch",
       "SQLite data modeling",
-      "Scripts & workflow utilities",
     ],
   },
 ];
@@ -60,6 +63,7 @@ export const SOFTWARE_STACK = [
   { name: "React", icon: SiReact, color: "#61DAFB" },
   { name: "JavaScript", icon: SiJavascript, color: "#F7DF1E" },
   { name: "Python", icon: SiPython, color: "#4B8BBE" },
+  { name: "Java", icon: FaJava, color: "#F89820" },
   { name: "C++", icon: SiCplusplus, color: "#659AD2" },
   { name: "C#", icon: SiSharp, color: "#A179DC" },
   { name: ".NET", icon: SiDotnet, color: "#8B93FF" },

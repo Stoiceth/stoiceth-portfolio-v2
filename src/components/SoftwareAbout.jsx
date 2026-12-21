@@ -4,7 +4,7 @@ import { SOFTWARE_STATS } from "../data/software";
 const TERMINAL_LINES = [
   { command: "whoami", output: "Zeth Laurence Manalo", outputClass: "text-white" },
   { command: "cat role.txt", output: "Software Developer · BSCpE", outputClass: "text-gray-300" },
-  { command: "ls stack/", output: "React  Python  C++  C#  Supabase  SQLite", outputClass: "text-accent" },
+  { command: "ls stack/", output: "C#  C++  Java  Python  React", outputClass: "text-accent" },
   {
     command: "./currently",
     output: "My Peace, JZ Coffee Co & Devil's Door",
@@ -153,9 +153,11 @@ export default function SoftwareAbout({ onNavigate }) {
               </p>
 
               <p>
-                My foundation is in data structures, algorithms, and systems, but I
-                care just as much about the experience: clear interfaces, smooth
-                motion, and code that&apos;s easy to maintain.
+                My foundation is in data structures, algorithms, and systems,
+                built with C#, C++, Java, and Python — including object-oriented
+                programming in C# and C++ — but I care just as much about the
+                experience: clear interfaces, smooth motion, and code that&apos;s
+                easy to maintain.
               </p>
 
               <p>
@@ -172,7 +174,7 @@ export default function SoftwareAbout({ onNavigate }) {
               </p>
             </div>
 
-            <div className="mb-10 grid grid-cols-2 gap-4 md:grid-cols-3">
+            <div className="mb-10 grid grid-cols-2 gap-4 md:grid-cols-4">
               {SOFTWARE_STATS.map((item, index) => (
                 <motion.div
                   key={item[1]}

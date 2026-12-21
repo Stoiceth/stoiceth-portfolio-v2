@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { FaCode } from "react-icons/fa";
-import { SiReact, SiPython, SiSupabase, SiSharp, SiCplusplus } from "react-icons/si";
+import { FaCode, FaJava } from "react-icons/fa";
+import { SiReact, SiPython, SiSharp, SiCplusplus } from "react-icons/si";
 
 const TOKEN_COLORS = {
   key: "text-purple-400",
@@ -51,7 +51,7 @@ const CODE_LINES = [
     [", ", "punc"],
     ['"C#"', "str"],
     [", ", "punc"],
-    ['"Supabase"', "str"],
+    ['"Java"', "str"],
     ["],", "punc"],
   ],
   [
@@ -93,9 +93,9 @@ const CHIPS = [
     delay: "1.4s",
   },
   {
-    label: "Supabase",
-    icon: SiSupabase,
-    color: "#3FCF8E",
+    label: "Java",
+    icon: FaJava,
+    color: "#F89820",
     className: "bottom-24 right-1 sm:-right-4 md:-right-8",
     delay: "2.6s",
   },
