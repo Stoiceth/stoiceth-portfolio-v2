@@ -25,17 +25,17 @@ export default function Services() {
           </div>
 
           <h2 className="mb-8 text-4xl font-black uppercase leading-[0.95] tracking-[-0.04em] md:text-7xl">
-            Editing Services <br />
+            Creative Services <br />
             Built For Impact.
           </h2>
 
           <p className="max-w-3xl text-base leading-relaxed text-gray-400 md:text-xl">
-            Focused editing services built for creators, brands, and storytellers
-            who want clean, cinematic, and purposeful visual content.
+            Focused creative services built for creators, brands, and storytellers —
+            from cinematic edits and motion graphics to scroll-stopping pubmats.
           </p>
         </motion.div>
 
-        <div className="mb-12 grid grid-cols-1 items-stretch gap-8 md:grid-cols-3">
+        <div className="mb-12 grid grid-cols-1 items-stretch gap-6 sm:grid-cols-2 xl:grid-cols-4 xl:gap-7">
           {SERVICES.map((service, index) => (
             <motion.div
               key={service.number}
@@ -60,7 +60,7 @@ export default function Services() {
                     {service.number}
                   </p>
 
-                  <h3 className="mb-5 text-3xl font-black uppercase tracking-[-0.03em] md:text-4xl">
+                  <h3 className="mb-5 text-3xl font-black uppercase tracking-[-0.03em] xl:text-[1.7rem]">
                     {service.title}
                   </h3>
 
@@ -108,7 +108,8 @@ export default function Services() {
             </div>
 
             <p className="hidden max-w-md text-right text-sm text-gray-400 md:block">
-              Software that powers every project from editing to motion graphics.
+              Software that powers every project from editing and motion graphics to
+              pubmat layouts.
             </p>
           </div>
 

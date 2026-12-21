@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { FaFacebookF, FaInstagram, FaTiktok } from "react-icons/fa";
+import { FaFacebookF, FaGithub, FaInstagram, FaTiktok } from "react-icons/fa";
 import { CONTACT_DETAILS } from "../data/portfolio";
 
 const SOCIALS = [
@@ -21,10 +21,35 @@ const SOCIALS = [
   },
 ];
 
+export const SOFTWARE_SOCIALS = [
+  {
+    label: "GitHub",
+    link: "https://github.com/Stoiceth",
+    icon: <FaGithub aria-hidden="true" />,
+  },
+  ...SOCIALS,
+];
+
 const INPUT_CLASS =
   "w-full rounded-2xl border border-white/10 bg-white/[0.04] px-5 py-4 text-white outline-none transition-all duration-300 placeholder:text-gray-400 focus:border-accent focus:shadow-[0_0_25px] focus:shadow-accent/15";
 
-export default function Contact() {
+export default function Contact({
+  heading = (
+    <>
+      Let's Tell <br />
+      Your Story.
+    </>
+  ),
+  description = "Whether it's a commercial, documentary, social media campaign, event pubmat, or personal project, I'm here to help bring your vision to life.",
+  accentLine = "Let's build something memorable.",
+  note = "Open for freelance projects, collaborations, and creative partnerships.",
+  tagline = "Video Editing • Motion Graphics • Pubmats",
+  details = CONTACT_DETAILS,
+  socials = SOCIALS,
+  subjectPrefix = "Project Inquiry",
+  pathLabel = "creative",
+  messagePlaceholder = "Tell me about your project...",
+}) {
   const [contactForm, setContactForm] = useState({
     name: "",
     email: "",
@@ -64,7 +89,8 @@ export default function Contact() {
         },
         body: JSON.stringify({
           access_key: "65c3b4fb-9efd-4c6b-b23e-3306c8aea98b",
-          subject: `Project Inquiry from ${contactForm.name}`,
+          subject: `${subjectPrefix} from ${contactForm.name}`,
+          path: pathLabel,
           from_name: contactForm.name,
           email: contactForm.email,
           replyto: contactForm.email,
@@ -110,22 +136,19 @@ export default function Contact() {
             </div>
 
             <h2 className="mb-8 text-4xl font-black uppercase leading-[0.95] tracking-[-0.04em] text-white md:text-7xl">
-              Let's Tell <br />
-              Your Story.
+              {heading}
             </h2>
 
             <p className="mb-5 max-w-xl text-base leading-relaxed text-gray-400 md:text-xl">
-              Whether it's a commercial, documentary, social media campaign, event
-              coverage, or personal project, I'm here to help bring your vision to
-              life.
+              {description}
             </p>
 
             <p className="mb-10 text-xs font-bold uppercase tracking-[4px] text-accent">
-              Let's build something memorable.
+              {accentLine}
             </p>
 
             <div className="max-w-xl space-y-4">
-              {CONTACT_DETAILS.map((item) => (
+              {details.map((item) => (
                 <div
                   key={item[0]}
                   className="cursor-default rounded-2xl border border-white/[0.06] bg-white/[0.025] px-5 py-4 transition-all duration-500 hover:-translate-y-1 hover:bg-white/[0.06]"
@@ -139,7 +162,7 @@ export default function Contact() {
             </div>
 
             <p className="mt-6 text-center text-sm tracking-wide text-gray-400">
-              Open for freelance projects, collaborations, and creative partnerships.
+              {note}
             </p>
           </motion.div>
 
@@ -212,7 +235,7 @@ export default function Contact() {
                   onChange={(event) =>
                     setContactForm({ ...contactForm, message: event.target.value })
                   }
-                  placeholder="Tell me about your project..."
+                  placeholder={messagePlaceholder}
                   className={`${INPUT_CLASS} resize-none`}
                 ></textarea>
               </div>
@@ -282,7 +305,7 @@ export default function Contact() {
               </div>
 
               <div className="flex justify-center gap-4">
-                {SOCIALS.map((social) => (
+                {socials.map((social) => (
                   <a
                     key={social.label}
                     href={social.link}
@@ -314,7 +337,7 @@ export default function Contact() {
 
             <p>© 2026 Stoiceth. All rights reserved.</p>
 
-            <p>Storytelling • Video Editing • Motion Graphics</p>
+            <p>{tagline}</p>
           </motion.footer>
         </div>
       </div>

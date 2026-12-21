@@ -1,0 +1,167 @@
+import {
+  SiReact,
+  SiJavascript,
+  SiPython,
+  SiTailwindcss,
+  SiVite,
+  SiSupabase,
+  SiSqlite,
+  SiGithub,
+} from "react-icons/si";
+
+export const SOFTWARE_STATS = [
+  ["BSCpE", "Computer Engineering"],
+  ["3+", "Projects Built"],
+  ["Python", "Games & Scripts"],
+  ["React", "Web Applications"],
+  ["SQLite", "Persistent Data"],
+  ["PH", "Based in Philippines"],
+];
+
+export const SOFTWARE_SERVICES = [
+  {
+    number: "01",
+    title: "Web Applications",
+    desc: "Modern, responsive interfaces backed by real data — built with React, Vite, Tailwind CSS, and Supabase.",
+    points: [
+      "Single-page apps & PWAs",
+      "Cloud sync & authentication",
+      "Component-driven interfaces",
+    ],
+  },
+  {
+    number: "02",
+    title: "Games & Interactive",
+    desc: "Playable 2D experiences and simulations where logic, physics, and algorithms come together.",
+    points: [
+      "Python & pygame-ce",
+      "Pathfinding & game AI",
+      "Level editors & custom tools",
+    ],
+  },
+  {
+    number: "03",
+    title: "Tools & Automation",
+    desc: "Practical scripts, data structures, and database-backed utilities that solve real problems cleanly.",
+    points: [
+      "Data structures from scratch",
+      "SQLite data modeling",
+      "Scripts & workflow utilities",
+    ],
+  },
+];
+
+export const SOFTWARE_STACK = [
+  { name: "React", icon: SiReact, color: "#61DAFB" },
+  { name: "JavaScript", icon: SiJavascript, color: "#F7DF1E" },
+  { name: "Python", icon: SiPython, color: "#4B8BBE" },
+  { name: "Tailwind CSS", icon: SiTailwindcss, color: "#38BDF8" },
+  { name: "Vite", icon: SiVite, color: "#A78BFA" },
+  { name: "Supabase", icon: SiSupabase, color: "#3FCF8E" },
+  { name: "SQLite", icon: SiSqlite, color: "#8FB8D8" },
+  { name: "GitHub", icon: SiGithub, color: "#E4E4E7" },
+];
+
+export const SOFTWARE_PROJECTS = [
+  {
+    id: "my-peace",
+    number: "01",
+    title: "My Peace",
+    label: "Productivity PWA",
+    cardDesc:
+      "A calm personal workspace for tasks, notes, focus, and study — with a pixel companion named Stoiz keeping watch.",
+    image: "/software/my-peace.jpg",
+    tags: ["React 19", "Supabase", "PWA"],
+    stack: ["React 19", "Vite", "Tailwind CSS v4", "Supabase", "PWA"],
+    overview:
+      "My Peace is a personal productivity progressive web app that brings tasks, notes, motivation, focus sessions, study tools, alarms, and insights into one calm workspace. It is designed to feel less like a rigid to-do list and more like a quiet daily companion.",
+    features: [
+      "Task management with calendar, week timeline, reminders, and trash recovery",
+      "Notes board, daily notes, journal, and a study hub with flashcards and study plans",
+      "Focus timer, alarm clock, and analytics for focus sessions and habits",
+      "AI agenda assistant and cloud sync powered by Supabase",
+      "Installable PWA shell with local persistence, sound settings, and profile controls",
+    ],
+    highlights: [
+      ["8", "Workspace views"],
+      ["Cloud", "Supabase sync"],
+      ["PWA", "Installable app"],
+      ["Stoiz", "Pixel companion"],
+    ],
+    note: "Personal project · Private repository",
+    link: null,
+  },
+  {
+    id: "devils-door",
+    number: "02",
+    title: "Devil's Door",
+    label: "2D Rage Platformer",
+    cardDesc:
+      "A trap-filled 2D platformer powered by hand-written data structures, BFS pathfinding, and a persistent SQLite backend.",
+    image: "/software/devils-door.jpg",
+    tags: ["Python", "pygame-ce", "SQLite"],
+    stack: ["Python", "pygame-ce", "SQLite", "unittest"],
+    overview:
+      "Devil's Door is a 2D rage-platformer built with Python and pygame-ce. The player crosses trap-filled stages to reach the exit door while a physics-aware demon hunts them — with ten story levels, custom level building, leaderboards, and a death heatmap.",
+    features: [
+      "Ten story levels with unlock progression and three difficulties of traps",
+      "In-game level editor that proves a level is beatable with BFS before saving",
+      "Hand-written Stack, Linked Queue, Hash Table, Merge Sort, and BFS — no library shortcuts",
+      "SQLite persistence for players, levels, traps, runs, and every death position",
+      "45 automated tests covering the DSA modules, database layer, solver, traps, and demon",
+    ],
+    highlights: [
+      ["10", "Story levels"],
+      ["5", "Hand-written structures"],
+      ["45", "Automated tests"],
+      ["O(V+E)", "BFS pathfinding"],
+    ],
+    note: "CPE 201 — Data Structures & Algorithms · Private repository",
+    link: null,
+  },
+  {
+    id: "portfolio-v2",
+    number: "03",
+    title: "Stoiceth Portfolio V2",
+    label: "Dual-path Portfolio",
+    cardDesc:
+      "This very site — a split-path portfolio for software and creative work with cinematic transitions and themeable accents.",
+    image: "/software/portfolio-v2.jpg",
+    tags: ["React 19", "Framer Motion", "Vercel"],
+    stack: ["React 19", "Vite", "Tailwind CSS v4", "Framer Motion", "Vercel"],
+    overview:
+      "A dual-discipline portfolio that opens with a split-screen path selector, then transitions into a dedicated Software Dev or Creative experience. Every piece — from routing to motion — was designed and built from scratch with performance and accessibility in mind.",
+    features: [
+      "Split-screen path chooser with animated expanding-panel transitions",
+      "Separate Software Dev and Creative experiences sharing one contact hub",
+      "Runtime accent palettes driven by CSS variables",
+      "Lazy-loaded, compressed video previews and optimized WebP images",
+      "Reduced-motion support, focus management, semantic dialogs, and SEO metadata",
+    ],
+    highlights: [
+      ["2", "Portfolio paths"],
+      ["100", "Lighthouse SEO & a11y"],
+      ["10 MB", "Compressed media"],
+      ["CSS vars", "Runtime accent theming"],
+    ],
+    note: "Open source · Live on Vercel",
+    link: {
+      label: "View on GitHub",
+      url: "https://github.com/Stoiceth/stoiceth-portfolio-v2",
+    },
+  },
+];
+
+export const SOFTWARE_PROFILE_ROWS = [
+  ["Role", "Software Developer"],
+  ["Education", "BS Computer Engineering"],
+  ["Focus", "Web Apps · Games · Tools"],
+  ["Based in", "Philippines"],
+];
+
+export const SOFTWARE_CONTACT_DETAILS = [
+  ["Email", "zethlaurencemanalo@gmail.com"],
+  ["Availability", "Open for Software Projects"],
+  ["Response", "Usually Within 24 Hours"],
+  ["Focus", "Web Apps · Games · Tools"],
+];

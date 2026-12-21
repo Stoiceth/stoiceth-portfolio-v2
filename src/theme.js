@@ -29,14 +29,34 @@ export const ACCENTS = {
   },
 };
 
-export const ACCENT_STORAGE_KEY = "stoicethAccent";
-export const DEFAULT_ACCENT = "red";
+export const DEFAULT_ACCENTS = {
+  creative: "red",
+  software: "blue",
+};
 
-export function getStoredAccent() {
+export const ACCENT_STORAGE_KEYS = {
+  creative: "stoicethAccent",
+  software: "stoicethAccentSoftware",
+};
+
+export function getStoredAccent(path = "creative") {
+  const fallback = DEFAULT_ACCENTS[path] ?? DEFAULT_ACCENTS.creative;
+  const storageKey = ACCENT_STORAGE_KEYS[path] ?? ACCENT_STORAGE_KEYS.creative;
+
   try {
-    const stored = localStorage.getItem(ACCENT_STORAGE_KEY);
-    return stored && ACCENTS[stored] ? stored : DEFAULT_ACCENT;
+    const stored = localStorage.getItem(storageKey);
+    return stored && ACCENTS[stored] ? stored : fallback;
   } catch {
-    return DEFAULT_ACCENT;
+    return fallback;
+  }
+}
+
+export function storeAccent(path, accentKey) {
+  const storageKey = ACCENT_STORAGE_KEYS[path] ?? ACCENT_STORAGE_KEYS.creative;
+
+  try {
+    localStorage.setItem(storageKey, accentKey);
+  } catch {
+    // Ignore storage errors (private mode, etc.)
   }
 }

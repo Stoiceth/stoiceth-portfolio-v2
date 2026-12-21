@@ -1,7 +1,13 @@
 import { useEffect, useState } from "react";
+import { FaThLarge } from "react-icons/fa";
 import { NAV_LINKS } from "../data/portfolio";
 
-export default function Navbar({ activeSection, onNavigate }) {
+export default function Navbar({
+  activeSection,
+  onNavigate,
+  onSwitchPath,
+  branchLabel,
+}) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [shineStyle, setShineStyle] = useState({
     left: "-20%",
@@ -51,6 +57,11 @@ export default function Navbar({ activeSection, onNavigate }) {
     onNavigate(sectionId);
   };
 
+  const handleSwitchPath = () => {
+    setIsMenuOpen(false);
+    onSwitchPath();
+  };
+
   const navLinkClass = (section) =>
     `relative transition-all duration-300 hover:-translate-y-1 after:absolute after:-bottom-2 after:left-0 after:h-[2px] after:bg-accent after:transition-all after:duration-300 hover:after:w-full ${
       activeSection === section
@@ -78,8 +89,8 @@ export default function Navbar({ activeSection, onNavigate }) {
         <button
           type="button"
           onClick={() => handleNavigate("home")}
-          aria-label="Stoiceth — back to home"
-          className="relative z-10 flex items-center gap-4"
+          aria-label="Stoiceth — back to top"
+          className="relative z-10 flex shrink-0 items-center gap-3 md:gap-4"
         >
           <img
             src="/images/logo.webp"
@@ -89,14 +100,22 @@ export default function Navbar({ activeSection, onNavigate }) {
             className="h-11 w-11 rounded-full border border-accent/30 object-cover shadow-[0_0_20px] shadow-accent/50 transition-all duration-300 hover:scale-105 md:h-12 md:w-12"
           />
 
-          <h1 className="text-base font-black tracking-[3px] sm:text-lg md:text-2xl md:tracking-[6px]">
-            STOI
-            <span className="accent-text-glow text-accent">C</span>
-            ETH
-          </h1>
+          <span className="flex items-center gap-2.5">
+            <span className="text-base font-black tracking-[3px] sm:text-lg md:text-xl md:tracking-[4px] xl:tracking-[6px]">
+              STOI
+              <span className="accent-text-glow text-accent">C</span>
+              ETH
+            </span>
+
+            {branchLabel && (
+              <span className="hidden rounded-full border border-accent/30 bg-accent/10 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[2px] text-accent xl:inline-block">
+                {branchLabel}
+              </span>
+            )}
+          </span>
         </button>
 
-        <div className="relative z-10 hidden gap-10 text-m uppercase tracking-wider md:flex">
+        <div className="relative z-10 hidden gap-5 text-sm uppercase tracking-wider lg:flex xl:gap-8">
           {NAV_LINKS.map((link) => (
             <button
               key={link.id}
@@ -110,13 +129,25 @@ export default function Navbar({ activeSection, onNavigate }) {
           ))}
         </div>
 
-        <button
-          type="button"
-          onClick={() => handleNavigate("contact")}
-          className="relative z-10 hidden rounded-full bg-accent-strong px-8 py-3 font-semibold text-white shadow-[0_0_25px] shadow-accent/45 transition-all duration-300 hover:scale-105 hover:brightness-90 md:inline-flex"
-        >
-          Contact
-        </button>
+        <div className="relative z-10 hidden items-center gap-2.5 lg:flex">
+          <button
+            type="button"
+            onClick={handleSwitchPath}
+            aria-label="Switch path — back to path selector"
+            className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2.5 text-xs font-bold uppercase tracking-[2px] text-gray-200 transition-all duration-300 hover:border-accent/50 hover:bg-accent/10 hover:text-white"
+          >
+            <FaThLarge aria-hidden="true" className="text-[11px]" />
+            Switch Path
+          </button>
+
+          <button
+            type="button"
+            onClick={() => handleNavigate("contact")}
+            className="relative z-10 rounded-full bg-accent-strong px-6 py-3 font-semibold text-white shadow-[0_0_25px] shadow-accent/45 transition-all duration-300 hover:scale-105 hover:brightness-90"
+          >
+            Contact
+          </button>
+        </div>
 
         <button
           type="button"
@@ -124,7 +155,7 @@ export default function Navbar({ activeSection, onNavigate }) {
           aria-expanded={isMenuOpen}
           aria-controls="mobile-menu"
           onClick={() => setIsMenuOpen((open) => !open)}
-          className="relative z-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-2xl transition-all hover:border-accent hover:text-accent md:hidden"
+          className="relative z-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-2xl transition-all hover:border-accent hover:text-accent lg:hidden"
         >
           {isMenuOpen ? "×" : "☰"}
         </button>
@@ -133,7 +164,7 @@ export default function Navbar({ activeSection, onNavigate }) {
       {isMenuOpen && (
         <div
           id="mobile-menu"
-          className="mx-auto mt-3 max-w-5xl rounded-3xl border border-white/10 bg-black/95 px-5 py-6 shadow-[0_0_35px_rgba(0,0,0,0.7)] backdrop-blur-md md:hidden"
+          className="mx-auto mt-3 max-w-5xl rounded-3xl border border-white/10 bg-black/95 px-5 py-6 shadow-[0_0_35px_rgba(0,0,0,0.7)] backdrop-blur-md lg:hidden"
         >
           <div className="flex flex-col gap-4 text-sm uppercase tracking-widest">
             {NAV_LINKS.map((link) => (
@@ -157,6 +188,15 @@ export default function Navbar({ activeSection, onNavigate }) {
               className="mt-3 rounded-full bg-accent-strong px-5 py-3 text-center font-bold text-white shadow-[0_0_25px] shadow-accent/45 transition-all hover:brightness-90"
             >
               Contact
+            </button>
+
+            <button
+              type="button"
+              onClick={handleSwitchPath}
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-5 py-3 text-center text-xs font-bold uppercase tracking-[2px] text-gray-200 transition-all hover:border-accent/50 hover:text-white"
+            >
+              <FaThLarge aria-hidden="true" className="text-[11px]" />
+              Switch Path
             </button>
           </div>
         </div>

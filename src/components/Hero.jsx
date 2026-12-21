@@ -99,8 +99,8 @@ export default function Hero({ ready, onNavigate }) {
               transition={{ duration: 0.8, delay: ready ? 0.65 : 0, ease: "easeOut" }}
               className="mt-8 max-w-2xl text-base leading-relaxed text-gray-300 md:text-xl"
             >
-              Professional video editor specializing in storytelling, video editing,
-              and motion graphics for creators, brands, and visual projects.
+              Professional video editor and creative storyteller specializing in video
+              editing, motion graphics, and pubmats for creators, brands, and events.
             </motion.p>
 
             <motion.div
@@ -209,7 +209,7 @@ export default function Hero({ ready, onNavigate }) {
                 Specialized in
               </p>
               <p className="text-xs font-bold text-white sm:whitespace-nowrap sm:text-sm md:text-base">
-                Storytelling • Video Editing • Motion Graphics
+                Video Editing • Motion Graphics • Pubmats
               </p>
             </div>
           </div>

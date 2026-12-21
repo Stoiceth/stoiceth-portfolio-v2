@@ -39,6 +39,55 @@ export const SERVICES = [
     desc: "Subtle animated elements that add clarity, movement, and visual identity to every video.",
     points: ["Animated titles", "Typography", "Transitions"],
   },
+  {
+    number: "04",
+    title: "Pubmats & Graphics",
+    desc: "Posters, publication materials, and social graphics that give events, campaigns, and announcements a visual voice people actually remember.",
+    points: [
+      "Posters & print layouts",
+      "Social media pubmats",
+      "Event & campaign visuals",
+    ],
+  },
+];
+
+export const PUBMATS = [
+  {
+    id: "create-without-limits",
+    number: "01",
+    title: "Create Without Limits",
+    type: "Workshop Pubmat",
+    image: "/pubmats/create-without-limits.jpg",
+    style: "Editorial · Bold Type",
+    desc: "A high-contrast workshop poster built around oversized typography, punchy red geometry, and a rule-breaking attitude.",
+  },
+  {
+    id: "paglahutay",
+    number: "02",
+    title: "PAGLAHUTAY",
+    type: "Short Film Poster",
+    image: "/pubmats/paglahutay.jpg",
+    style: "Cinematic · Eclipse",
+    desc: "A moody concept poster for the short film PAGLAHUTAY, leaning on eclipse imagery, dramatic serif type, and clean credits.",
+  },
+  {
+    id: "sinag",
+    number: "03",
+    title: "SINAG",
+    type: "Call for Entries",
+    image: "/pubmats/sinag.jpg",
+    style: "Sunburst · Blue & Gold",
+    desc: "An arts festival call-for-entries pubmat with a rising sunburst motif and electric blue-and-gold contrast.",
+  },
+  {
+    id: "film-night",
+    number: "04",
+    title: "Film Night",
+    type: "Event Pubmat",
+    image: "/pubmats/film-night.jpg",
+    style: "Retro · Poster",
+    desc: "A retro-inspired movie night pubmat with film-strip details, a crescent moon, and warm cream-and-red poster colors.",
+  },
 ];
 
 export const TOOLS = [
@@ -46,6 +95,8 @@ export const TOOLS = [
   ["CapCut", "/logos/capcut.webp"],
   ["After Effects", "/logos/after effect.jpg"],
   ["Alight Motion", "/logos/alight motion.jpg"],
+  ["Canva", "/logos/canva.jpg"],
+  ["Photoshop", "/logos/photoshop.jpg"],
 ];
 
 export const FEATURED_WORKS = [

@@ -69,7 +69,7 @@ export default function About({ onNavigate }) {
                 </h3>
 
                 <p className="mt-3 text-sm leading-relaxed text-gray-400">
-                  Storytelling • Video Editing • Motion Graphics
+                  Video Editing • Motion Graphics • Pubmats
                 </p>
               </div>
             </div>
@@ -108,7 +108,9 @@ export default function About({ onNavigate }) {
                 where I lead production efforts and contribute to creative
                 direction, video editing, videography, and event documentation. I
                 also directed, wrote, produced, and edited my short film{" "}
-                <span className="font-semibold text-white">PAGLAHUTAY</span>.
+                <span className="font-semibold text-white">PAGLAHUTAY</span>, and I
+                design pubmats and graphics that give events, campaigns, and
+                announcements a clear visual voice.
               </p>
             </div>
 
