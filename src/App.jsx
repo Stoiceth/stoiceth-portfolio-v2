@@ -36,7 +36,7 @@ const ROUTE_META = {
     path: "/software",
     title: "Software Development | Stoiceth",
     description:
-      "Explore Stoiceth's software portfolio: modern web applications, 2D games, and practical tools built with React, Python, and Supabase.",
+      "Explore Stoiceth's software portfolio: modern web applications, 2D games, desktop apps, and practical tools built with React, Python, C#, and Supabase.",
   },
 };
 

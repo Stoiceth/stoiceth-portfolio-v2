@@ -2,6 +2,8 @@ import {
   SiReact,
   SiJavascript,
   SiPython,
+  SiSharp,
+  SiDotnet,
   SiTailwindcss,
   SiVite,
   SiSupabase,
@@ -14,8 +16,8 @@ export const SOFTWARE_STATS = [
   ["4", "Projects Built"],
   ["Python", "Games & Scripts"],
   ["React", "Web Applications"],
+  ["C#", "Desktop Apps"],
   ["SQLite", "Persistent Data"],
-  ["PH", "Based in Philippines"],
 ];
 
 export const SOFTWARE_SERVICES = [
@@ -42,8 +44,9 @@ export const SOFTWARE_SERVICES = [
   {
     number: "03",
     title: "Tools & Automation",
-    desc: "Practical scripts, data structures, and database-backed utilities that solve real problems cleanly.",
+    desc: "Practical desktop apps, scripts, data structures, and database-backed utilities that solve real problems cleanly.",
     points: [
+      "C# & Windows Forms desktop apps",
       "Data structures from scratch",
       "SQLite data modeling",
       "Scripts & workflow utilities",
@@ -55,6 +58,8 @@ export const SOFTWARE_STACK = [
   { name: "React", icon: SiReact, color: "#61DAFB" },
   { name: "JavaScript", icon: SiJavascript, color: "#F7DF1E" },
   { name: "Python", icon: SiPython, color: "#4B8BBE" },
+  { name: "C#", icon: SiSharp, color: "#A179DC" },
+  { name: ".NET", icon: SiDotnet, color: "#8B93FF" },
   { name: "Tailwind CSS", icon: SiTailwindcss, color: "#38BDF8" },
   { name: "Vite", icon: SiVite, color: "#A78BFA" },
   { name: "Supabase", icon: SiSupabase, color: "#3FCF8E" },

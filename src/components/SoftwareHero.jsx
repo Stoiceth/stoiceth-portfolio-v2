@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { FaCode } from "react-icons/fa";
-import { SiReact, SiPython, SiSupabase } from "react-icons/si";
+import { SiReact, SiPython, SiSupabase, SiSharp } from "react-icons/si";
 
 const TOKEN_COLORS = {
   key: "text-purple-400",
@@ -46,6 +46,8 @@ const CODE_LINES = [
     ['"React"', "str"],
     [", ", "punc"],
     ['"Python"', "str"],
+    [", ", "punc"],
+    ['"C#"', "str"],
     [", ", "punc"],
     ['"Supabase"', "str"],
     ["],", "punc"],
@@ -94,6 +96,13 @@ const CHIPS = [
     color: "#3FCF8E",
     className: "bottom-24 right-1 sm:-right-4 md:-right-8",
     delay: "2.6s",
+  },
+  {
+    label: "C#",
+    icon: SiSharp,
+    color: "#A179DC",
+    className: "bottom-24 left-1 sm:-left-3 md:-left-7",
+    delay: "3.6s",
   },
 ];
 
@@ -331,7 +340,7 @@ export default function SoftwareHero({ ready, onNavigate }) {
                   key={chip.label}
                   aria-hidden="true"
                   className={`pointer-events-none absolute z-20 hidden animate-[float_6s_ease-in-out_infinite] items-center gap-2 rounded-2xl border border-white/10 bg-black/65 px-3.5 py-2.5 shadow-[0_14px_45px_rgba(0,0,0,0.5)] backdrop-blur-xl sm:flex ${chip.className} ${
-                    index === 2 ? "sm:hidden lg:flex" : ""
+                    index >= 2 ? "sm:hidden lg:flex" : ""
                   }`}
                   style={{ animationDelay: chip.delay }}
                 >
