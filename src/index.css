@@ -1,16 +1,90 @@
 @import "tailwindcss";
 
+@theme inline {
+  --color-accent: rgb(var(--accent-rgb, 239 68 68));
+  --color-accent-strong: rgb(var(--accent-strong-rgb, 220 38 38));
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: #000;
+  color: #fff;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: rgb(var(--accent-rgb, 239 68 68) / 0.35);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid rgb(var(--accent-rgb, 239 68 68));
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Custom scrollbar for the projects modal */
+.style-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--accent-rgb, 239 68 68) / 0.55) transparent;
+}
+
+.style-scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.style-scrollbar::-webkit-scrollbar-thumb {
+  background: rgb(var(--accent-rgb, 239 68 68) / 0.55);
+  border-radius: 999px;
+}
+
+/* Accent glow helpers (CSS variables let the whole palette change at runtime) */
+.accent-text-glow {
+  filter: drop-shadow(0 0 10px rgb(var(--accent-rgb, 239 68 68) / 0.85));
+}
+
+.accent-text-glow-lg {
+  filter: drop-shadow(0 0 25px rgb(var(--accent-rgb, 239 68 68) / 0.8));
+}
+
+.hover-accent-glow:hover {
+  filter: drop-shadow(0 0 14px rgb(var(--accent-rgb, 239 68 68) / 0.9));
+}
+
+.accent-radial-soft {
+  background: radial-gradient(
+    circle at center,
+    rgb(var(--accent-rgb, 239 68 68) / 0.08),
+    transparent 70%
+  );
+}
+
+/* Prevent horizontal overflow from the huge decorative orbs */
+html,
+body {
+  overflow-x: hidden;
+}
+
 @keyframes float {
-  0%,100% {
+  0%,
+  100% {
     transform: translateY(0px);
   }
+
   50% {
     transform: translateY(-10px);
   }
-}
-
-.glass-shine {
-  animation: glassShine 8s ease-in-out infinite;
 }
 
 @keyframes glassMove {
@@ -33,17 +107,6 @@
   }
 }
 
-@keyframes fadeOut {
-  from {
-    opacity: 1;
-  }
-
-  to {
-    opacity: 0;
-    visibility: hidden;
-  }
-}
-
 @keyframes heroFadeUp {
   from {
     opacity: 0;
@@ -56,50 +119,16 @@
   }
 }
 
-@keyframes heroImageReveal {
-  from {
-    opacity: 0;
-    transform: translateY(30px) scale(0.92);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes heroGlow {
-  from {
-    opacity: 0;
-    transform: scale(0.7);
-  }
-
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
 @keyframes pulseC {
-  0%, 100% {
+  0%,
+  100% {
     transform: scale(1);
-    text-shadow: 0 0 20px rgba(239, 68, 68, 0.8);
+    text-shadow: 0 0 20px rgb(var(--accent-rgb, 239 68 68) / 0.8);
   }
 
   50% {
     transform: scale(1.18);
-    text-shadow: 0 0 45px rgba(239, 68, 68, 1);
-  }
-}
-
-@keyframes introSlideUp {
-  from {
-    transform: translateY(0);
-  }
-
-  to {
-    transform: translateY(-100%);
-    visibility: hidden;
+    text-shadow: 0 0 45px rgb(var(--accent-rgb, 239 68 68) / 1);
   }
 }
 
@@ -113,53 +142,34 @@
   }
 }
 
-@keyframes introSlideUp {
-
-  from {
-    transform: translateY(0);
-  }
-
-  to {
-    transform: translateY(-100%);
-    visibility: hidden;
-  }
-
-}
-
-@keyframes worksCardReveal {
-  from {
-    opacity: 0;
-    transform: translateY(50px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 @keyframes floatingOrbOne {
-  0%, 100% {
+  0%,
+  100% {
     transform: translate(0, 0) scale(1);
   }
+
   50% {
     transform: translate(80px, 120px) scale(1.15);
   }
 }
 
 @keyframes floatingOrbTwo {
-  0%, 100% {
+  0%,
+  100% {
     transform: translate(0, 0) scale(1);
   }
+
   50% {
     transform: translate(-100px, -80px) scale(1.2);
   }
 }
 
 @keyframes floatingOrbThree {
-  0%, 100% {
+  0%,
+  100% {
     transform: translate(0, 0) scale(1);
   }
+
   50% {
     transform: translate(120px, -100px) scale(1.1);
   }
@@ -169,7 +179,36 @@
   0% {
     transform: translateX(0);
   }
+
   100% {
     transform: translateX(calc(-33.333% - 12px));
+  }
+}
+
+@keyframes navDrop {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
