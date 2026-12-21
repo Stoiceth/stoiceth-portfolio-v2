@@ -55,7 +55,7 @@ const CODE_LINES = [
     [": [", "punc"],
     ['"My Peace"', "str"],
     [", ", "punc"],
-    ['"Devil\'s Door"', "str"],
+    ['"JZ Coffee Co"', "str"],
     ["],", "punc"],
   ],
   [
@@ -351,7 +351,7 @@ export default function SoftwareHero({ ready, onNavigate }) {
                 Currently building
               </p>
               <p className="text-xs font-bold text-white sm:text-sm">
-                My Peace • Devil&apos;s Door • Portfolio V2
+                My Peace • JZ Coffee Co • Devil&apos;s Door
               </p>
             </div>
           </div>

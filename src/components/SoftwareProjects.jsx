@@ -75,13 +75,14 @@ export default function SoftwareProjects() {
           </div>
 
           <p className="max-w-xl text-sm font-medium leading-relaxed text-gray-400 sm:text-base md:text-lg lg:justify-self-end">
-            Things I&apos;ve designed, coded, and shipped — from a full productivity
-            PWA to a rage-platformer powered by hand-written data structures.
+            Things I&apos;ve designed, coded, and shipped — from a productivity
+            PWA and a café ordering app to a rage-platformer powered by
+            hand-written data structures.
           </p>
         </motion.div>
 
         {/* Project cards */}
-        <div className="grid grid-cols-1 gap-7 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-7 md:grid-cols-2 xl:grid-cols-4">
           {SOFTWARE_PROJECTS.map((project, index) => (
             <motion.button
               key={project.id}

@@ -11,7 +11,7 @@ import {
 
 export const SOFTWARE_STATS = [
   ["BSCpE", "Computer Engineering"],
-  ["3+", "Projects Built"],
+  ["4", "Projects Built"],
   ["Python", "Games & Scripts"],
   ["React", "Web Applications"],
   ["SQLite", "Persistent Data"],
@@ -120,8 +120,36 @@ export const SOFTWARE_PROJECTS = [
     link: null,
   },
   {
-    id: "portfolio-v2",
+    id: "jz-coffee-co",
     number: "03",
+    title: "JZ Coffee Co",
+    label: "Café Ordering App",
+    cardDesc:
+      "A pink-themed coffee shop ordering app built with C# and Windows Forms — browse the menu, manage a cart, and check out via cash or GCash.",
+    image: "/software/jz-coffee-co.jpg",
+    tags: ["C#", "WinForms", ".NET"],
+    stack: ["C#", "Windows Forms", ".NET Framework 4.7.2", "GDI+", "Desktop UI"],
+    overview:
+      "JZ Coffee Co is a desktop café ordering app built with C# and Windows Forms on .NET Framework 4.7.2. Customers browse a categorized menu of drinks and pastries, build an order in a live cart, pay via Cash or GCash, and get an itemized receipt — all inside a custom pink storefront interface.",
+    features: [
+      "Three menu categories — Coffee, Non-Coffee, and Pastries — with 17 items rendered as dynamic product cards",
+      "Cart with quantity controls, item removal, and live totals in Philippine pesos",
+      "Checkout flow with Cash or GCash payment, on-screen QR display, and delivery location validation",
+      "Itemized receipt summary generated on order confirmation, then the cart resets for the next customer",
+      "Custom pink WinForms theme with GDI+ rounded buttons, hover states, featured items, and multi-form navigation",
+    ],
+    highlights: [
+      ["17", "Menu items"],
+      ["3", "Categories"],
+      ["2", "Payment options"],
+      ["6", "WinForms screens"],
+    ],
+    note: "Personal project · Private repository",
+    link: null,
+  },
+  {
+    id: "portfolio-v2",
+    number: "04",
     title: "Stoiceth Portfolio V2",
     label: "Dual-path Portfolio",
     cardDesc:

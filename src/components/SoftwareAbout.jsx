@@ -4,8 +4,12 @@ import { SOFTWARE_STATS } from "../data/software";
 const TERMINAL_LINES = [
   { command: "whoami", output: "Zeth Laurence Manalo", outputClass: "text-white" },
   { command: "cat role.txt", output: "Software Developer · BSCpE", outputClass: "text-gray-300" },
-  { command: "ls stack/", output: "React  Python  Supabase  SQLite", outputClass: "text-accent" },
-  { command: "./currently", output: "My Peace & Devil's Door", outputClass: "text-gray-300" },
+  { command: "ls stack/", output: "React  Python  C#  Supabase  SQLite", outputClass: "text-accent" },
+  {
+    command: "./currently",
+    output: "My Peace, JZ Coffee Co & Devil's Door",
+    outputClass: "text-gray-300",
+  },
   {
     command: "echo $MISSION",
     output: '"Make software feel effortless."',
@@ -157,6 +161,8 @@ export default function SoftwareAbout({ onNavigate }) {
               <p>
                 Whether it&apos;s a productivity PWA like{" "}
                 <span className="font-semibold text-white">My Peace</span>, a
+                café ordering app like{" "}
+                <span className="font-semibold text-white">JZ Coffee Co</span>, a
                 rage-platformer like{" "}
                 <span className="font-semibold text-white">Devil&apos;s Door</span>,
                 or this very portfolio, I like building things end-to-end — design,
