@@ -52,9 +52,20 @@ export default function Navbar({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [isMenuOpen]);
 
-  const handleNavigate = (sectionId) => {
+  const handleNavigate = (sectionId, event) => {
+    const rect = event?.currentTarget?.getBoundingClientRect();
     setIsMenuOpen(false);
-    onNavigate(sectionId);
+    onNavigate(sectionId, {
+      source: "nav",
+      rect: rect
+        ? {
+            left: rect.left,
+            top: rect.top,
+            width: rect.width,
+            height: rect.height,
+          }
+        : undefined,
+    });
   };
 
   const handleSwitchPath = () => {
@@ -88,7 +99,7 @@ export default function Navbar({
 
         <button
           type="button"
-          onClick={() => handleNavigate("home")}
+          onClick={(event) => handleNavigate("home", event)}
           aria-label="Stoiceth — back to top"
           className="relative z-10 flex shrink-0 items-center gap-3 md:gap-4"
         >
@@ -120,7 +131,7 @@ export default function Navbar({
             <button
               key={link.id}
               type="button"
-              onClick={() => handleNavigate(link.id)}
+              onClick={(event) => handleNavigate(link.id, event)}
               className={navLinkClass(link.id)}
               aria-current={activeSection === link.id ? "true" : undefined}
             >
@@ -142,7 +153,8 @@ export default function Navbar({
 
           <button
             type="button"
-            onClick={() => handleNavigate("contact")}
+            onClick={(event) => handleNavigate("contact", event)}
+            aria-current={activeSection === "contact" ? "true" : undefined}
             className="relative z-10 rounded-full bg-accent-strong px-6 py-3 font-semibold text-white shadow-[0_0_25px] shadow-accent/45 transition-all duration-300 hover:scale-105 hover:brightness-90"
           >
             Contact
@@ -171,7 +183,7 @@ export default function Navbar({
               <button
                 key={link.id}
                 type="button"
-                onClick={() => handleNavigate(link.id)}
+                onClick={(event) => handleNavigate(link.id, event)}
                 className={`text-left transition-all ${
                   activeSection === link.id
                     ? "font-bold text-accent"
@@ -184,7 +196,8 @@ export default function Navbar({
 
             <button
               type="button"
-              onClick={() => handleNavigate("contact")}
+              onClick={(event) => handleNavigate("contact", event)}
+              aria-current={activeSection === "contact" ? "true" : undefined}
               className="mt-3 rounded-full bg-accent-strong px-5 py-3 text-center font-bold text-white shadow-[0_0_25px] shadow-accent/45 transition-all hover:brightness-90"
             >
               Contact

@@ -1,16 +1,19 @@
 import ScrollProgress from "./ScrollProgress";
 import ScrollToTop from "./ScrollToTop";
 import Atmosphere from "./Atmosphere";
+import SectionEnvironment from "./SectionEnvironment";
 import AccentPicker from "./AccentPicker";
 import Navbar from "./Navbar";
 
 export default function BranchChrome({
+  branchKey,
   accentColor,
   onAccentChange,
   activeSection,
   onNavigate,
   onSwitchPath,
   branchLabel,
+  isMorphing = false,
   children,
 }) {
   return (
@@ -24,7 +27,10 @@ export default function BranchChrome({
 
       <ScrollProgress />
       <Atmosphere />
-      <AccentPicker accentColor={accentColor} onChange={onAccentChange} />
+      <SectionEnvironment branchKey={branchKey} section={activeSection} />
+      {!isMorphing && (
+        <AccentPicker accentColor={accentColor} onChange={onAccentChange} />
+      )}
       <Navbar
         activeSection={activeSection}
         onNavigate={onNavigate}
@@ -34,7 +40,7 @@ export default function BranchChrome({
 
       <main>{children}</main>
 
-      <ScrollToTop />
+      {!isMorphing && <ScrollToTop />}
     </>
   );
 }

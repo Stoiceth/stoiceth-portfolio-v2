@@ -15,6 +15,9 @@ import SoftwareHero from "./components/SoftwareHero";
 import SoftwareAbout from "./components/SoftwareAbout";
 import SoftwareServices from "./components/SoftwareServices";
 import SoftwareProjects from "./components/SoftwareProjects";
+import MorphTransition, {
+  MORPH_TIMING,
+} from "./components/MorphTransition";
 
 const INTRO_SESSION_KEY = "stoicethIntroSeenV2";
 const SITE_URL = "https://stoiceth-portfolio-v2.vercel.app";
@@ -95,6 +98,7 @@ export default function App() {
   );
   const [transitionTarget, setTransitionTarget] = useState(null);
   const [activeSection, setActiveSection] = useState("home");
+  const [morph, setMorph] = useState(null);
   const [accents, setAccents] = useState(() => ({
     creative: getStoredAccent("creative"),
     software: getStoredAccent("software"),
@@ -106,9 +110,14 @@ export default function App() {
   const routeRef = useRef(route);
   const gatePhaseRef = useRef(gatePhase);
   const targetRef = useRef(transitionTarget);
+  const activeSectionRef = useRef(activeSection);
+  const morphRef = useRef(false);
+  const morphDataRef = useRef(null);
+  const morphAnimationsRef = useRef([]);
   routeRef.current = route;
   gatePhaseRef.current = gatePhase;
   targetRef.current = transitionTarget;
+  activeSectionRef.current = activeSection;
 
   const applyRoute = useCallback((nextRoute, historyMode = "none") => {
     if (historyMode === "push") {
@@ -147,6 +156,7 @@ export default function App() {
     if (route === "gate") return undefined;
 
     const handleScroll = () => {
+      if (morphRef.current) return;
       let currentSection = "home";
       const scrollPosition = window.scrollY + 220;
 
@@ -186,19 +196,226 @@ export default function App() {
     setIntroDone(true);
   }, []);
 
-  const navigate = useCallback((sectionId) => {
-    const section = document.getElementById(sectionId);
-    if (!section) return;
+  // ---- Section morph transition (navbar clicks only) -------------------
 
-    setActiveSection(sectionId);
-    section.scrollIntoView({ behavior: "smooth", block: "start" });
-    const basePath = pathForRoute(routeRef.current);
+  const cancelMorphAnimations = useCallback(() => {
+    morphAnimationsRef.current.forEach(({ animation }) => {
+      try {
+        animation.cancel();
+      } catch {
+        // Animation already removed.
+      }
+    });
+    morphAnimationsRef.current = [];
+  }, []);
+
+  const cancelMorph = useCallback(() => {
+    cancelMorphAnimations();
+    morphRef.current = false;
+    morphDataRef.current = null;
+    setMorph(null);
+  }, [cancelMorphAnimations]);
+
+  const runSectionExit = useCallback((element, direction) => {
+    if (!element) return;
+
+    const rect = element.getBoundingClientRect();
+    const transformOrigin = `${window.innerWidth / 2 - rect.left}px ${
+      window.innerHeight / 2 - rect.top
+    }px`;
+    const lift = direction === "down" ? "-34px" : "34px";
+    const tilt = direction === "down" ? "-3deg" : "3deg";
+
+    const animation = element.animate(
+      [
+        {
+          opacity: 1,
+          transform: "translate3d(0, 0, 0) scale(1) rotate(0deg)",
+          filter: "blur(0px)",
+          transformOrigin,
+        },
+        {
+          opacity: 0.15,
+          transform: `translate3d(0, ${lift}, 0) scale(0.93) rotate(${tilt})`,
+          filter: "blur(7px)",
+          transformOrigin,
+        },
+      ],
+      {
+        duration: MORPH_TIMING.gather,
+        easing: "cubic-bezier(0.4, 0, 0.2, 1)",
+        fill: "forwards",
+      }
+    );
+
+    morphAnimationsRef.current.push({ animation });
+  }, []);
+
+  const runSectionEnter = useCallback((element, direction) => {
+    if (!element) return;
+
+    const rect = element.getBoundingClientRect();
+    const transformOrigin = `${window.innerWidth / 2 - rect.left}px ${
+      window.innerHeight / 2 - rect.top
+    }px`;
+    const startY = direction === "down" ? "42px" : "-42px";
+
+    const animation = element.animate(
+      [
+        {
+          opacity: 0,
+          transform: `translate3d(0, ${startY}, 0) scale(1.035)`,
+          filter: "blur(6px)",
+          clipPath: "inset(5% 4% 5% 4% round 44px)",
+          transformOrigin,
+        },
+        {
+          opacity: 1,
+          transform: "translate3d(0, 0, 0) scale(1)",
+          filter: "blur(0px)",
+          clipPath: "inset(0% 0% 0% 0% round 0px)",
+          transformOrigin,
+        },
+      ],
+      {
+        duration: 700,
+        delay: 60,
+        easing: "cubic-bezier(0.19, 1, 0.22, 1)",
+        fill: "both",
+      }
+    );
+
+    morphAnimationsRef.current.push({ animation });
+  }, []);
+
+  const handleMorphSwap = useCallback(() => {
+    const data = morphDataRef.current;
+    if (!data) return;
+
+    const target = document.getElementById(data.to);
+    if (target) {
+      // Use the position captured before the exit animation so clicking the
+      // section you are already scrolled inside still lands on its exact top.
+      window.scrollTo({ top: data.targetTop, left: 0, behavior: "instant" });
+    }
+
+    // The old section is now out of view, so drop its recede animation
+    // before the target takes over.
+    cancelMorphAnimations();
+
+    setActiveSection(data.to);
     window.history.replaceState(
       window.history.state,
       "",
-      `${basePath}#${sectionId}`
+      `${data.basePath}#${data.to}`
     );
-  }, []);
+
+    if (target) runSectionEnter(target, data.direction);
+  }, [cancelMorphAnimations, runSectionEnter]);
+
+  const handleMorphDone = useCallback(() => {
+    cancelMorphAnimations();
+    morphRef.current = false;
+    morphDataRef.current = null;
+    setMorph(null);
+  }, [cancelMorphAnimations]);
+
+  useEffect(() => {
+    if (!morph) return undefined;
+
+    const scrollKeys = new Set([
+      " ",
+      "PageDown",
+      "PageUp",
+      "ArrowDown",
+      "ArrowUp",
+      "Home",
+      "End",
+    ]);
+    const preventWheel = (event) => event.preventDefault();
+    const preventTouch = (event) => event.preventDefault();
+    const preventKeys = (event) => {
+      const tag = event.target?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (scrollKeys.has(event.key)) event.preventDefault();
+    };
+
+    window.addEventListener("wheel", preventWheel, { passive: false });
+    window.addEventListener("touchmove", preventTouch, { passive: false });
+    window.addEventListener("keydown", preventKeys);
+
+    return () => {
+      window.removeEventListener("wheel", preventWheel);
+      window.removeEventListener("touchmove", preventTouch);
+      window.removeEventListener("keydown", preventKeys);
+    };
+  }, [morph]);
+
+  const navigate = useCallback(
+    (sectionId, options = {}) => {
+      const section = document.getElementById(sectionId);
+      if (!section) return;
+      if (morphRef.current) return;
+
+      const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+      const basePath = pathForRoute(routeRef.current);
+
+      if (
+        options?.source === "nav" &&
+        !reduceMotion &&
+        routeRef.current !== "gate"
+      ) {
+        const from = activeSectionRef.current;
+        const fromElement = document.getElementById(from);
+        const currentTop = window.scrollY;
+        const fromTop = fromElement
+          ? fromElement.getBoundingClientRect().top + currentTop
+          : currentTop;
+        const targetTop = section.getBoundingClientRect().top + currentTop;
+        const rect = options.rect;
+
+        const data = {
+          token: `${Date.now()}-${Math.random()}`,
+          from,
+          to: sectionId,
+          direction: targetTop >= fromTop ? "down" : "up",
+          targetTop,
+          branch: routeRef.current,
+          basePath,
+          origin:
+            rect && rect.width > 0
+              ? rect
+              : {
+                  left: window.innerWidth / 2 - 60,
+                  top: 24,
+                  width: 120,
+                  height: 40,
+                },
+        };
+
+        cancelMorphAnimations();
+        morphRef.current = true;
+        morphDataRef.current = data;
+        runSectionExit(fromElement, data.direction);
+        setMorph(data);
+        return;
+      }
+
+      setActiveSection(sectionId);
+      section.scrollIntoView({
+        behavior: reduceMotion ? "auto" : "smooth",
+        block: "start",
+      });
+      window.history.replaceState(
+        window.history.state,
+        "",
+        `${basePath}#${sectionId}`
+      );
+    },
+    [cancelMorphAnimations, runSectionExit]
+  );
 
   const handleAccentChange = useCallback(
     (accentKey) => {
@@ -248,14 +465,16 @@ export default function App() {
     const phase = gatePhaseRef.current;
     if (phase === "expanding" || phase === "fading") return;
 
+    cancelMorph();
     window.history.pushState({ stoicethRoute: "gate" }, "", "/");
     setTransitionTarget(null);
     setGatePhase("entering");
-  }, []);
+  }, [cancelMorph]);
 
   // Browser back / forward support.
   useEffect(() => {
     const onPopState = () => {
+      if (morphRef.current) cancelMorph();
       const nextRoute = routeFromPathname(window.location.pathname);
       const currentRoute = routeRef.current;
       const phase = gatePhaseRef.current;
@@ -303,7 +522,7 @@ export default function App() {
 
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
-  }, [applyRoute]);
+  }, [applyRoute, cancelMorph]);
 
   const accentPath =
     route === "gate" ? transitionTarget ?? "creative" : route;
@@ -327,12 +546,14 @@ export default function App() {
 
         {route === "creative" && (
           <BranchChrome
+            branchKey="creative"
             accentColor={accents.creative}
             onAccentChange={handleAccentChange}
             activeSection={activeSection}
             onNavigate={navigate}
             onSwitchPath={handleSwitchPath}
             branchLabel="Creative"
+            isMorphing={Boolean(morph)}
           >
             <Hero ready={introDone} onNavigate={navigate} />
             <About onNavigate={navigate} />
@@ -344,12 +565,14 @@ export default function App() {
 
         {route === "software" && (
           <BranchChrome
+            branchKey="software"
             accentColor={accents.software}
             onAccentChange={handleAccentChange}
             activeSection={activeSection}
             onNavigate={navigate}
             onSwitchPath={handleSwitchPath}
             branchLabel="Software"
+            isMorphing={Boolean(morph)}
           >
             <SoftwareHero ready={introDone} onNavigate={navigate} />
             <SoftwareAbout onNavigate={navigate} />
@@ -373,6 +596,18 @@ export default function App() {
               messagePlaceholder="Tell me about your project, stack, or idea..."
             />
           </BranchChrome>
+        )}
+
+        {morph && (
+          <MorphTransition
+            key={morph.token}
+            morph={morph}
+            branchLabel={
+              morph.branch === "creative" ? "Creative Works" : "Software Dev"
+            }
+            onSwap={handleMorphSwap}
+            onDone={handleMorphDone}
+          />
         )}
 
         {gateMounted && (
