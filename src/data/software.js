@@ -100,8 +100,11 @@ export const SOFTWARE_PROJECTS = [
       ["PWA", "Installable app"],
       ["Stoiz", "Pixel companion"],
     ],
-    note: "Personal project · Private repository",
-    link: null,
+    note: "Open source · Live on Vercel",
+    link: {
+      label: "View on GitHub",
+      url: "https://github.com/Stoiceth/my-peace",
+    },
   },
   {
     id: "devils-door",
@@ -128,8 +131,11 @@ export const SOFTWARE_PROJECTS = [
       ["45", "Automated tests"],
       ["O(V+E)", "BFS pathfinding"],
     ],
-    note: "CPE 201 — Data Structures & Algorithms · Private repository",
-    link: null,
+    note: "Open source · CPE 201 — Data Structures & Algorithms",
+    link: {
+      label: "View on GitHub",
+      url: "https://github.com/Stoiceth/devils-door",
+    },
   },
   {
     id: "jz-coffee-co",
@@ -156,8 +162,11 @@ export const SOFTWARE_PROJECTS = [
       ["2", "Payment options"],
       ["6", "WinForms screens"],
     ],
-    note: "Personal project · Private repository",
-    link: null,
+    note: "Open source · C# WinForms desktop app",
+    link: {
+      label: "View on GitHub",
+      url: "https://github.com/Stoiceth/coffee-ordering-system",
+    },
   },
   {
     id: "concrete-estimator",
