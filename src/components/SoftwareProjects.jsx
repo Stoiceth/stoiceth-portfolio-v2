@@ -291,21 +291,45 @@ export default function SoftwareProjects() {
                           {selectedProject.note}
                         </p>
 
-                        {selectedProject.link && (
-                          <a
-                            href={selectedProject.link.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="group/link mt-6 inline-flex items-center gap-2 rounded-full bg-accent-strong px-6 py-3 text-sm font-bold text-white shadow-[0_0_25px] shadow-accent/45 transition-all duration-300 hover:scale-105 hover:brightness-90"
-                          >
-                            {selectedProject.link.label}
-                            <span
-                              aria-hidden="true"
-                              className="transition-transform duration-300 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5"
-                            >
-                              ↗
-                            </span>
-                          </a>
+                        {(selectedProject.link || selectedProject.downloads?.length > 0) && (
+                          <div className="mt-6 flex flex-wrap gap-3">
+                            {selectedProject.link && (
+                              <a
+                                href={selectedProject.link.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="group/link inline-flex items-center gap-2 rounded-full bg-accent-strong px-6 py-3 text-sm font-bold text-white shadow-[0_0_25px] shadow-accent/45 transition-all duration-300 hover:scale-105 hover:brightness-90"
+                              >
+                                {selectedProject.link.label}
+                                <span
+                                  aria-hidden="true"
+                                  className="transition-transform duration-300 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5"
+                                >
+                                  ↗
+                                </span>
+                              </a>
+                            )}
+
+                            {selectedProject.downloads?.map((download) => (
+                              <a
+                                key={download.file}
+                                href={download.file}
+                                download={download.filename}
+                                className="group/download inline-flex items-center gap-2 rounded-full bg-accent-strong px-6 py-3 text-sm font-bold text-white shadow-[0_0_25px] shadow-accent/45 transition-all duration-300 hover:scale-105 hover:brightness-90"
+                              >
+                                {download.label}
+                                <span className="text-xs font-black text-white/80">
+                                  {download.extension}
+                                </span>
+                                <span
+                                  aria-hidden="true"
+                                  className="transition-transform duration-300 group-hover/download:translate-y-0.5"
+                                >
+                                  ↓
+                                </span>
+                              </a>
+                            ))}
+                          </div>
                         )}
                       </div>
                     </div>

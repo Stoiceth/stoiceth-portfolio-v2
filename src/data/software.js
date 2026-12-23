@@ -195,6 +195,20 @@ export const SOFTWARE_PROJECTS = [
     ],
     note: "CPE 102C — Programming Logic & Design · Course project",
     link: null,
+    downloads: [
+      {
+        label: "Download Docs",
+        file: "/software/concrete-estimator-proposal.docx",
+        filename: "Concrete-Estimator-Proposal.docx",
+        extension: ".docx",
+      },
+      {
+        label: "Download Source",
+        file: "/software/concrete-estimator.cpp",
+        filename: "concrete-estimator.cpp",
+        extension: ".cpp",
+      },
+    ],
   },
   {
     id: "portfolio-v2",
