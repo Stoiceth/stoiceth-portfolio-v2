@@ -15,9 +15,13 @@ import SoftwareHero from "./components/SoftwareHero";
 import SoftwareAbout from "./components/SoftwareAbout";
 import SoftwareServices from "./components/SoftwareServices";
 import SoftwareProjects from "./components/SoftwareProjects";
-import MorphTransition, {
+import MorphTransition from "./components/MorphTransition";
+import {
   MORPH_TIMING,
-} from "./components/MorphTransition";
+  animateSectionEnter,
+  animateSectionExit,
+  collectMorphTargets,
+} from "./lib/sectionMorph";
 
 const INTRO_SESSION_KEY = "stoicethIntroSeenV2";
 const SITE_URL = "https://stoiceth-portfolio-v2.vercel.app";
@@ -199,7 +203,7 @@ export default function App() {
   // ---- Section morph transition (navbar clicks only) -------------------
 
   const cancelMorphAnimations = useCallback(() => {
-    morphAnimationsRef.current.forEach(({ animation }) => {
+    morphAnimationsRef.current.forEach((animation) => {
       try {
         animation.cancel();
       } catch {
@@ -218,74 +222,18 @@ export default function App() {
 
   const runSectionExit = useCallback((element, direction) => {
     if (!element) return;
-
-    const rect = element.getBoundingClientRect();
-    const transformOrigin = `${window.innerWidth / 2 - rect.left}px ${
-      window.innerHeight / 2 - rect.top
-    }px`;
-    const lift = direction === "down" ? "-34px" : "34px";
-    const tilt = direction === "down" ? "-3deg" : "3deg";
-
-    const animation = element.animate(
-      [
-        {
-          opacity: 1,
-          transform: "translate3d(0, 0, 0) scale(1) rotate(0deg)",
-          filter: "blur(0px)",
-          transformOrigin,
-        },
-        {
-          opacity: 0.15,
-          transform: `translate3d(0, ${lift}, 0) scale(0.93) rotate(${tilt})`,
-          filter: "blur(7px)",
-          transformOrigin,
-        },
-      ],
-      {
-        duration: MORPH_TIMING.gather,
-        easing: "cubic-bezier(0.4, 0, 0.2, 1)",
-        fill: "forwards",
-      }
+    const targets = collectMorphTargets(element);
+    morphAnimationsRef.current.push(
+      ...animateSectionExit(element, targets, direction)
     );
-
-    morphAnimationsRef.current.push({ animation });
   }, []);
 
   const runSectionEnter = useCallback((element, direction) => {
     if (!element) return;
-
-    const rect = element.getBoundingClientRect();
-    const transformOrigin = `${window.innerWidth / 2 - rect.left}px ${
-      window.innerHeight / 2 - rect.top
-    }px`;
-    const startY = direction === "down" ? "42px" : "-42px";
-
-    const animation = element.animate(
-      [
-        {
-          opacity: 0,
-          transform: `translate3d(0, ${startY}, 0) scale(1.035)`,
-          filter: "blur(6px)",
-          clipPath: "inset(5% 4% 5% 4% round 44px)",
-          transformOrigin,
-        },
-        {
-          opacity: 1,
-          transform: "translate3d(0, 0, 0) scale(1)",
-          filter: "blur(0px)",
-          clipPath: "inset(0% 0% 0% 0% round 0px)",
-          transformOrigin,
-        },
-      ],
-      {
-        duration: 700,
-        delay: 60,
-        easing: "cubic-bezier(0.19, 1, 0.22, 1)",
-        fill: "both",
-      }
+    const targets = collectMorphTargets(element);
+    morphAnimationsRef.current.push(
+      ...animateSectionEnter(element, targets, direction)
     );
-
-    morphAnimationsRef.current.push({ animation });
   }, []);
 
   const handleMorphSwap = useCallback(() => {
@@ -602,9 +550,6 @@ export default function App() {
           <MorphTransition
             key={morph.token}
             morph={morph}
-            branchLabel={
-              morph.branch === "creative" ? "Creative Works" : "Software Dev"
-            }
             onSwap={handleMorphSwap}
             onDone={handleMorphDone}
           />

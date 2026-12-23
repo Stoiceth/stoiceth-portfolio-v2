@@ -20,18 +20,28 @@ export default function SoftwareServices() {
           transition={{ duration: 0.8, ease: "easeOut" }}
           className="mb-16 max-w-5xl"
         >
-          <div className="mb-8 flex items-center gap-4">
+          <div
+            data-morph-item
+            data-morph-kind="text"
+            className="mb-8 flex items-center gap-4"
+          >
             <div className="h-px w-16 bg-white/10"></div>
             <span className="text-s font-bold uppercase tracking-[6px] text-accent">
               What I Do
             </span>
           </div>
 
-          <h2 className="mb-8 text-4xl font-black uppercase leading-[0.95] tracking-[-0.04em] md:text-7xl">
+          <h2
+            data-morph-item
+            className="mb-8 text-4xl font-black uppercase leading-[0.95] tracking-[-0.04em] md:text-7xl"
+          >
             What I Build.
           </h2>
 
-          <p className="max-w-3xl text-base leading-relaxed text-gray-400 md:text-xl">
+          <p
+            data-morph-item
+            className="max-w-3xl text-base leading-relaxed text-gray-400 md:text-xl"
+          >
             From full-stack web apps to playable games and practical tools — I turn
             ideas into software that works well and feels good to use.
           </p>
@@ -44,6 +54,8 @@ export default function SoftwareServices() {
             return (
               <motion.div
                 key={service.number}
+                data-morph-item
+                data-morph-kind="surface"
                 initial={{ opacity: 0, y: 45 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.25 }}
@@ -102,6 +114,8 @@ export default function SoftwareServices() {
         </div>
 
         <motion.div
+          data-morph-item
+          data-morph-kind="surface"
           initial={{ opacity: 0, y: 35 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}

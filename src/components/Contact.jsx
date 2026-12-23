@@ -128,26 +128,39 @@ export default function Contact({
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
           >
-            <div className="mb-8 flex items-center gap-4">
+            <div
+              data-morph-item
+              data-morph-kind="text"
+              className="mb-8 flex items-center gap-4"
+            >
               <div className="h-px w-16 bg-white/10"></div>
               <span className="text-sm font-bold uppercase tracking-[6px] text-accent">
                 Contact
               </span>
             </div>
 
-            <h2 className="mb-8 text-4xl font-black uppercase leading-[0.95] tracking-[-0.04em] text-white md:text-7xl">
+            <h2
+              data-morph-item
+              className="mb-8 text-4xl font-black uppercase leading-[0.95] tracking-[-0.04em] text-white md:text-7xl"
+            >
               {heading}
             </h2>
 
-            <p className="mb-5 max-w-xl text-base leading-relaxed text-gray-400 md:text-xl">
+            <p
+              data-morph-item
+              className="mb-5 max-w-xl text-base leading-relaxed text-gray-400 md:text-xl"
+            >
               {description}
             </p>
 
-            <p className="mb-10 text-xs font-bold uppercase tracking-[4px] text-accent">
+            <p
+              data-morph-item
+              className="mb-10 text-xs font-bold uppercase tracking-[4px] text-accent"
+            >
               {accentLine}
             </p>
 
-            <div className="max-w-xl space-y-4">
+            <div data-morph-item className="max-w-xl space-y-4">
               {details.map((item) => (
                 <div
                   key={item[0]}
@@ -161,13 +174,18 @@ export default function Contact({
               ))}
             </div>
 
-            <p className="mt-6 text-center text-sm tracking-wide text-gray-400">
+            <p
+              data-morph-item
+              className="mt-6 text-center text-sm tracking-wide text-gray-400"
+            >
               {note}
             </p>
           </motion.div>
 
           {/* RIGHT COLUMN: contact form */}
           <motion.div
+            data-morph-item
+            data-morph-kind="surface"
             initial={{ opacity: 0, x: 50, scale: 0.97 }}
             whileInView={{ opacity: 1, x: 0, scale: 1 }}
             viewport={{ once: true, amount: 0.3 }}
@@ -325,6 +343,7 @@ export default function Contact({
         {/* Footer */}
         <div className="mt-24 border-t border-white/[0.06] pt-8">
           <motion.footer
+            data-morph-item
             initial={{ opacity: 0, y: 35 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}

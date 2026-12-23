@@ -32,12 +32,18 @@ export default function Hero({ ready, onNavigate }) {
             transition={{ duration: 0.9, delay: ready ? 0.05 : 0, ease: "easeOut" }}
             className="relative z-10"
           >
-            <p className="mb-7 inline-flex items-center gap-3 rounded-full border border-accent/20 bg-white/[0.03] px-4 py-2 text-[11px] font-bold uppercase tracking-[4px] text-accent backdrop-blur-md md:text-xs">
+            <p
+              data-morph-item
+              className="mb-7 inline-flex items-center gap-3 rounded-full border border-accent/20 bg-white/[0.03] px-4 py-2 text-[11px] font-bold uppercase tracking-[4px] text-accent backdrop-blur-md md:text-xs"
+            >
               <span className="h-2 w-2 animate-pulse rounded-full bg-accent"></span>
               Available for freelance projects
             </p>
 
-            <h1 className="relative z-10 w-full font-black uppercase leading-[0.9] tracking-[-0.06em] lg:w-[930px]">
+            <h1
+              data-morph-item
+              className="relative z-10 w-full font-black uppercase leading-[0.9] tracking-[-0.06em] lg:w-[930px]"
+            >
               <span className="block text-[2.7rem] text-white sm:text-[4.8rem] lg:text-[6.4rem] xl:text-[7.2rem]">
                 {"Crafting".split("").map((char, index) => (
                   <motion.span
@@ -94,6 +100,7 @@ export default function Hero({ ready, onNavigate }) {
             </h1>
 
             <motion.p
+              data-morph-item
               initial={false}
               animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 25 }}
               transition={{ duration: 0.8, delay: ready ? 0.65 : 0, ease: "easeOut" }}
@@ -104,6 +111,7 @@ export default function Hero({ ready, onNavigate }) {
             </motion.p>
 
             <motion.div
+              data-morph-item
               initial={false}
               animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 25 }}
               transition={{ duration: 0.8, delay: ready ? 0.8 : 0, ease: "easeOut" }}
@@ -164,6 +172,8 @@ export default function Hero({ ready, onNavigate }) {
           }}
         >
           <div
+            data-morph-item
+            data-morph-kind="surface"
             className="relative"
             style={{
               transform: `translate(${parallax.x * -18}px, ${parallax.y * -14}px)`,

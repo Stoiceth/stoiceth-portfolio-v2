@@ -31,19 +31,29 @@ export default function SoftwareAbout({ onNavigate }) {
           transition={{ duration: 0.8, ease: "easeOut" }}
           className="mb-20 max-w-5xl"
         >
-          <div className="mb-8 flex items-center gap-4">
+          <div
+            data-morph-item
+            data-morph-kind="text"
+            className="mb-8 flex items-center gap-4"
+          >
             <div className="h-px w-16 bg-white/10"></div>
             <span className="text-s font-bold uppercase tracking-[6px] text-accent">
               About
             </span>
           </div>
 
-          <h2 className="mb-8 text-4xl font-black uppercase leading-[0.95] tracking-[-0.04em] md:text-7xl">
+          <h2
+            data-morph-item
+            className="mb-8 text-4xl font-black uppercase leading-[0.95] tracking-[-0.04em] md:text-7xl"
+          >
             Engineering <br />
             With Purpose.
           </h2>
 
-          <p className="max-w-3xl text-base leading-relaxed text-gray-400 md:text-xl">
+          <p
+            data-morph-item
+            className="max-w-3xl text-base leading-relaxed text-gray-400 md:text-xl"
+          >
             I turn ideas into working software — from data structures and databases
             to polished, accessible interfaces that feel effortless to use.
           </p>
@@ -73,7 +83,11 @@ export default function SoftwareAbout({ onNavigate }) {
               </span>
             </motion.div>
 
-            <div className="group relative overflow-hidden rounded-[1.75rem] border border-accent/15 bg-[#070c17]/95 shadow-[0_30px_80px_rgba(0,0,0,0.55)] backdrop-blur-xl transition-all duration-700 ease-out hover:border-accent/50 hover:shadow-[0_0_60px] hover:shadow-accent/20">
+            <div
+              data-morph-item
+              data-morph-kind="surface"
+              className="group relative overflow-hidden rounded-[1.75rem] border border-accent/15 bg-[#070c17]/95 shadow-[0_30px_80px_rgba(0,0,0,0.55)] backdrop-blur-xl transition-all duration-700 ease-out hover:border-accent/50 hover:shadow-[0_0_60px] hover:shadow-accent/20"
+            >
               <div className="flex items-center justify-between gap-3 border-b border-white/10 bg-white/[0.03] px-4 py-3 sm:px-5">
                 <div className="flex items-center gap-1.5">
                   <span className="h-3 w-3 rounded-full bg-[#ff5f57]"></span>
@@ -136,23 +150,29 @@ export default function SoftwareAbout({ onNavigate }) {
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
           >
-            <p className="mb-4 text-sm font-bold uppercase tracking-[5px] text-accent">
+            <p
+              data-morph-item
+              className="mb-4 text-sm font-bold uppercase tracking-[5px] text-accent"
+            >
               Who I Am
             </p>
 
-            <h3 className="mb-7 text-3xl font-black leading-tight md:text-5xl">
+            <h3
+              data-morph-item
+              className="mb-7 text-3xl font-black leading-tight md:text-5xl"
+            >
               Hi, I&apos;m <span className="text-accent">Zeth</span>.
             </h3>
 
             <div className="mb-10 space-y-5 text-base leading-relaxed text-gray-400 md:text-lg">
-              <p>
+              <p data-morph-item>
                 I&apos;m Zeth Laurence Manalo, a Computer Engineering student and
                 software developer based in the Philippines. I enjoy turning ideas
                 into working products — from small utilities to full web apps and
                 games.
               </p>
 
-              <p>
+              <p data-morph-item>
                 My foundation is in data structures, algorithms, and systems,
                 built with C#, C++, Java, and Python — including object-oriented
                 programming in C# and C++ — but I care just as much about the
@@ -160,7 +180,7 @@ export default function SoftwareAbout({ onNavigate }) {
                 easy to maintain.
               </p>
 
-              <p>
+              <p data-morph-item>
                 Whether it&apos;s a productivity PWA like{" "}
                 <span className="font-semibold text-white">My Peace</span>, a
                 café ordering app like{" "}
@@ -174,7 +194,10 @@ export default function SoftwareAbout({ onNavigate }) {
               </p>
             </div>
 
-            <div className="mb-10 grid grid-cols-2 gap-4 md:grid-cols-4">
+            <div
+              data-morph-item
+              className="mb-10 grid grid-cols-2 gap-4 md:grid-cols-4"
+            >
               {SOFTWARE_STATS.map((item, index) => (
                 <motion.div
                   key={item[1]}
@@ -194,7 +217,11 @@ export default function SoftwareAbout({ onNavigate }) {
               ))}
             </div>
 
-            <div className="flex flex-wrap gap-4">
+            <div
+              data-morph-item
+              data-morph-kind="action"
+              className="flex flex-wrap gap-4"
+            >
               <button
                 type="button"
                 onClick={() => onNavigate("works")}
