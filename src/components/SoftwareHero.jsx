@@ -152,7 +152,6 @@ export default function SoftwareHero({ ready, onNavigate }) {
 
           <div className="relative z-10">
             <motion.p
-              data-morph-item
               initial={false}
               animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
               transition={{ duration: 0.7, delay: ready ? 0.05 : 0, ease: "easeOut" }}
@@ -162,10 +161,7 @@ export default function SoftwareHero({ ready, onNavigate }) {
               Open for software projects &amp; collaborations
             </motion.p>
 
-            <h1
-              data-morph-item
-              className="relative z-10 font-black uppercase leading-[0.88] tracking-[-0.055em]"
-            >
+            <h1 className="relative z-10 font-black uppercase leading-[0.88] tracking-[-0.055em]">
               <motion.span
                 {...reveal(0.12)}
                 className="block text-[2.7rem] text-white sm:text-[4.4rem] lg:text-[5.2rem] xl:text-[6.1rem]"
@@ -193,7 +189,6 @@ export default function SoftwareHero({ ready, onNavigate }) {
             </h1>
 
             <motion.p
-              data-morph-item
               initial={false}
               animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 25 }}
               transition={{ duration: 0.8, delay: ready ? 0.55 : 0, ease: "easeOut" }}
@@ -205,7 +200,6 @@ export default function SoftwareHero({ ready, onNavigate }) {
             </motion.p>
 
             <motion.div
-              data-morph-item
               initial={false}
               animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 25 }}
               transition={{ duration: 0.8, delay: ready ? 0.7 : 0, ease: "easeOut" }}
@@ -237,8 +231,6 @@ export default function SoftwareHero({ ready, onNavigate }) {
             </motion.div>
 
             <motion.div
-              data-morph-item
-              data-morph-kind="text"
               initial={false}
               animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
               transition={{ duration: 0.8, delay: ready ? 0.85 : 0, ease: "easeOut" }}
@@ -281,8 +273,6 @@ export default function SoftwareHero({ ready, onNavigate }) {
           className="relative flex w-full justify-center pb-24 pt-2 lg:w-[46%] lg:pb-20"
         >
           <div
-            data-morph-item
-            data-morph-kind="surface"
             className="relative w-full max-w-[600px]"
             style={{
               transform: `translate(${parallax.x * -14}px, ${parallax.y * -10}px)`,

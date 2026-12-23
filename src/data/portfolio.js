@@ -1,5 +1,13 @@
 export const NAV_SECTIONS = ["home", "about", "services", "works", "contact"];
 
+export const SECTION_META = {
+  home: { index: "01", label: "Home", caption: "Introduction" },
+  about: { index: "02", label: "About", caption: "Who I Am" },
+  services: { index: "03", label: "Services", caption: "What I Do" },
+  works: { index: "04", label: "Works", caption: "Selected Work" },
+  contact: { index: "05", label: "Contact", caption: "Let's Talk" },
+};
+
 export const NAV_LINKS = [
   { id: "home", label: "Home" },
   { id: "about", label: "About" },

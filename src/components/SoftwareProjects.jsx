@@ -61,30 +61,20 @@ export default function SoftwareProjects() {
           className="mb-12 grid grid-cols-1 items-end gap-6 border-b border-white/[0.04] pb-10 sm:mb-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12"
         >
           <div className="space-y-4">
-            <div
-              data-morph-item
-              data-morph-kind="text"
-              className="flex items-center gap-3"
-            >
+            <div className="flex items-center gap-3">
               <div className="h-px w-12 bg-white/20"></div>
               <span className="text-xs font-black uppercase tracking-[0.3em] text-accent">
                 Projects
               </span>
             </div>
 
-            <h2
-              data-morph-item
-              className="text-4xl font-black uppercase leading-[0.9] tracking-[-0.04em] text-white sm:text-5xl md:text-7xl"
-            >
+            <h2 className="text-4xl font-black uppercase leading-[0.9] tracking-[-0.04em] text-white sm:text-5xl md:text-7xl">
               Selected <br className="hidden sm:inline" />
               Projects.
             </h2>
           </div>
 
-          <p
-            data-morph-item
-            className="max-w-xl text-sm font-medium leading-relaxed text-gray-400 sm:text-base md:text-lg lg:justify-self-end"
-          >
+          <p className="max-w-xl text-sm font-medium leading-relaxed text-gray-400 sm:text-base md:text-lg lg:justify-self-end">
             Things I&apos;ve designed, coded, and shipped — from a productivity
             PWA and a café ordering app to a C++ concrete estimator and a
             rage-platformer powered by hand-written data structures.
@@ -97,8 +87,6 @@ export default function SoftwareProjects() {
             <motion.button
               key={project.id}
               type="button"
-              data-morph-item
-              data-morph-kind="surface"
               onClick={() => setSelectedProject(project)}
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}

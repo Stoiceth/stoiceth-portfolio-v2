@@ -197,6 +197,53 @@ body {
   }
 }
 
+@keyframes morphPatternDrift {
+  from {
+    transform: translate3d(-28px, -18px, 0) scale(1.02);
+  }
+
+  to {
+    transform: translate3d(28px, 18px, 0) scale(1.12);
+  }
+}
+
+/* Ambient line field: every section is its own line-art composition (line
+   circles, grid, stripes, diamonds, waves). A bright dash snakes along each
+   strand, and changing section morphs every strand's path point-by-point with
+   a staggered per-strand cascade. */
+.env-line,
+.env-snake {
+  fill: none;
+  transition:
+    d 1.05s cubic-bezier(0.19, 1, 0.22, 1) var(--strand-step),
+    stroke-dasharray 1.05s cubic-bezier(0.19, 1, 0.22, 1) var(--strand-step),
+    stroke 0.4s ease;
+}
+
+.env-line {
+  stroke: rgb(var(--accent-rgb) / 0.24);
+  stroke-width: 1;
+}
+
+.env-snake {
+  stroke: rgb(var(--accent-rgb) / 0.62);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-dasharray: var(--strand-dash);
+  animation: envSnake var(--snake-duration) linear var(--snake-delay)
+    infinite;
+}
+
+@keyframes envSnake {
+  from {
+    stroke-dashoffset: 0;
+  }
+
+  to {
+    stroke-dashoffset: -1;
+  }
+}
+
 /* Respect users who prefer reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html {
